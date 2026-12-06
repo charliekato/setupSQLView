@@ -6,22 +6,18 @@ CREATE  VIEW v記録paraポイント AS
 SELECT
     r.*,
     
-    b.B as B,
-    c.C as C,
+    K.A as A,
+    K.B as B,
+    K.C as C,
 
-    FLOOR(   1200 * EXP(　-EXP(  b.B - (c.C / r.タイム秒) ) ) ) AS paraポイント
+    FLOOR(   K.A * EXP(　-EXP(  K.B - (K.C / r.タイム秒) ) ) ) AS paraポイント
 
 FROM v記録 r
 inner join プログラム p on r.大会番号= p.大会番号
 　　　　　　　　　　　and r.競技番号= p.競技番号
-left JOIN ポイントB b
-    ON p.距離コード = b.距離コード
-   AND p.種目コード = b.種目コード
-   AND p.性別コード = b.性別コード
-  AND r.大会番号 = b.大会番号
-left JOIN ポイントC c
-    ON p.距離コード = c.距離コード
-   AND p.種目コード = c.種目コード
-   AND r.クラス名称 = c.クラス名称
-   AND p.性別コード = c.性別コード
-   and r.大会番号 = c.大会番号
+left JOIN ポイント係数 K
+    ON p.距離コード = K.距離コード
+   AND p.種目コード = K.種目コード
+   AND r.クラス名称 = K.クラス名称
+   AND p.性別コード = K.性別コード
+   and r.大会番号 = K.大会番号
