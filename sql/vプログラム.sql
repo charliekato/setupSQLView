@@ -14,6 +14,7 @@ CREATE VIEW vプログラム AS
     距離.距離 ,
     種目.種目,
     種目.リレーフラグ as リレーフラグ,
+    クラス.クラス名称,
 	予決.予決,
 	case 予決.予決
 	　when '予選' then e.使用水路予選
@@ -32,3 +33,5 @@ CREATE VIEW vプログラム AS
     inner join 距離 on 距離.距離コード=p.距離コード
     inner join 種目 on 種目.種目コード=p.種目コード
     inner join 予決 on 予決.予決コード = p.予決コード
+    left join クラス on クラス.大会番号=p.大会番号
+            and クラス.クラス番号 = p.クラス番号
